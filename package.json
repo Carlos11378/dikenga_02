@@ -1,0 +1,11 @@
+{
+  "name": "dikenga-dia-kongo",
+  "version": "1.0.0",
+  "description": "Mapa Cosmológico Bantu 3D — Dikenga dia Kongo",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["bantu", "cosmologia", "kongo", "three.js", "visualização"],
+  "license": "CC-BY-NC-4.0"
+}

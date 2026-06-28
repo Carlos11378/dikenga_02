@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dikenga dia Kongo — Mapa Cosmológico Bantu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #030008; color: #f0e6d3; font-family: 'Crimson Text', Georgia, serif; overflow: hidden; height: 100vh; width: 100vw; }
+
+    #tit { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); text-align: center; z-index: 20; pointer-events: none; white-space: nowrap; }
+    #tit h1 { font-family: 'Cinzel', serif; font-size: clamp(13px, 2.2vw, 24px); font-weight: 900; letter-spacing: .15em; color: #e8c060; text-shadow: 0 0 20px rgba(232,192,96,.6); }
+    #tit p { font-family: 'Cinzel', serif; font-size: clamp(8px, 1.1vw, 12px); color: #8877aa; letter-spacing: .25em; margin-top: 3px; font-style: italic; }
+
+    #painel { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); width: clamp(200px, 26vw, 320px); background: rgba(3,0,8,.94); border: 1px solid rgba(232,192,96,.2); border-radius: 14px; padding: 20px; z-index: 20; backdrop-filter: blur(16px); max-height: 82vh; overflow-y: auto; }
+    #painel::-webkit-scrollbar { width: 3px; }
+    #painel::-webkit-scrollbar-thumb { background: rgba(232,192,96,.3); border-radius: 2px; }
+    #p-nome { font-family: 'Cinzel', serif; font-size: clamp(14px, 1.8vw, 20px); font-weight: 700; margin-bottom: 4px; line-height: 1.2; }
+    #p-sub { font-size: 10px; letter-spacing: .2em; opacity: .6; text-transform: uppercase; margin-bottom: 14px; font-family: 'Cinzel', serif; }
+    #p-div { height: 1px; background: linear-gradient(to right, transparent, currentColor, transparent); margin-bottom: 14px; opacity: .3; }
+    #p-desc { font-size: clamp(12px, 1.2vw, 14px); line-height: 1.75; color: #d4c4a8; margin-bottom: 14px; }
+    #p-sim { font-size: clamp(11px, 1.1vw, 13px); line-height: 1.65; color: #a89880; font-style: italic; border-left: 2px solid; padding-left: 12px; margin-bottom: 14px; }
+    #p-aut { font-size: 10px; opacity: .45; letter-spacing: .08em; font-family: 'Cinzel', serif; }
+
+    #leg { position: fixed; left: 14px; top: 50%; transform: translateY(-50%); z-index: 20; max-height: 85vh; overflow-y: auto; }
+    #leg::-webkit-scrollbar { width: 2px; }
+    #leg::-webkit-scrollbar-thumb { background: rgba(232,192,96,.2); }
+    .li { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; cursor: pointer; transition: opacity .2s; padding: 3px 6px; border-radius: 6px; }
+    .li:hover { opacity: .75; background: rgba(255,255,255,.04); }
+    .lc { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .lt { font-family: 'Cinzel', serif; font-size: clamp(8px, 1vw, 11px); letter-spacing: .08em; }
+
+    #info { position: fixed; left: 14px; bottom: 16px; font-size: 10px; color: rgba(200,180,140,.4); z-index: 20; letter-spacing: .08em; line-height: 1.9; }
+  </style>
+</head>
+<body>
+
+  <div id="tit">
+    <h1>DIKENGA DIA KONGO</h1>
+    <p>Mapa Cosmológico Bantu · Bunseki Fu-Kiau</p>
+  </div>
+
+  <div id="leg">
+    <div class="li" onclick="sel('TUKULA')"><div class="lc" style="background:#dd3300;box-shadow:0 0 6px #dd3300;"></div><span class="lt" style="color:#ff6644;">TUKULA</span></div>
+    <div class="li" onclick="sel('LUVEMBA')"><div class="lc" style="background:#8899cc;box-shadow:0 0 6px #8899cc;"></div><span class="lt" style="color:#c8deff;">LUVEMBA</span></div>
+    <div class="li" onclick="sel('MUSONI')"><div class="lc" style="background:#e8c060;box-shadow:0 0 6px #e8c060;"></div><span class="lt" style="color:#e8c060;">MUSONI</span></div>
+    <div class="li" onclick="sel('KALA')"><div class="lc" style="background:#554488;box-shadow:0 0 6px #554488;"></div><span class="lt" style="color:#9988cc;">KALA</span></div>
+    <div class="li" onclick="sel('MPEMBA')"><div class="lc" style="background:#ccdeff;box-shadow:0 0 6px #ccdeff;"></div><span class="lt" style="color:#ddeeff;">MPEMBA</span></div>
+    <div class="li" onclick="sel('DIKENGA')"><div class="lc" style="background:#e8c060;border-radius:2px;box-shadow:0 0 6px #e8c060;"></div><span class="lt" style="color:#e8c060;">DIKENGA</span></div>
+    <div class="li" onclick="sel('NSEKE')"><div class="lc" style="background:#228844;box-shadow:0 0 6px #228844;"></div><span class="lt" style="color:#44aa66;">NSEKE</span></div>
+    <div class="li" onclick="sel('DIJINA')"><div class="lc" style="background:#7722aa;box-shadow:0 0 6px #7722aa;"></div><span class="lt" style="color:#bb66ff;">DIJINA</span></div>
+    <div class="li" onclick="sel('KALUNGA')"><div class="lc" style="background:#0088cc;box-shadow:0 0 6px #0088cc;"></div><span class="lt" style="color:#33bbff;">KALUNGA</span></div>
+    <div class="li" onclick="sel('KADI')"><div class="lc" style="background:#880033;box-shadow:0 0 6px #880033;"></div><span class="lt" style="color:#cc3366;">KADI</span></div>
+    <div class="li" onclick="sel('NTANGU')"><div class="lc" style="background:#ff8800;box-shadow:0 0 6px #ff8800;"></div><span class="lt" style="color:#ffaa33;">NTANGU</span></div>
+    <div class="li" onclick="sel('TANDU')"><div class="lc" style="background:#008888;box-shadow:0 0 6px #008888;"></div><span class="lt" style="color:#00cccc;">TANDU</span></div>
+    <div class="li" onclick="sel('KOLO')"><div class="lc" style="background:#5577aa;box-shadow:0 0 6px #5577aa;"></div><span class="lt" style="color:#88aadd;">KOLO</span></div>
+    <div class="li" onclick="sel('ANCESTRALIDADE')"><div class="lc" style="background:#550077;box-shadow:0 0 6px #550077;"></div><span class="lt" style="color:#aa44cc;">ANCESTRALIDADE</span></div>
+  </div>
+
+  <div id="painel">
+    <div id="p-nome" style="color:#e8c060;">DIKENGA DIA KONGO</div>
+    <div id="p-sub" style="color:#e8c060;">O Cosmograma Sagrado</div>
+    <div id="p-div" style="color:#e8c060;"></div>
+    <div id="p-desc">Clique em qualquer esfera ou nome na legenda para explorar os 14 conceitos cosmológicos Bantu sistematizados por Bunseki Fu-Kiau.<br><br>Arrastar → girar &nbsp;|&nbsp; Scroll → zoom</div>
+    <div id="p-sim">"O universo Kongo é um ciclo de força vital em movimento perpétuo, do nascimento à morte e ao renascimento."</div>
+    <div id="p-aut">— Bunseki Fu-Kiau, African Cosmology of the Bântu-Kôngo</div>
+  </div>
+
+  <div id="info">Clicar → conceito &nbsp;·&nbsp; Arrastar → girar &nbsp;·&nbsp; Scroll → zoom</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
